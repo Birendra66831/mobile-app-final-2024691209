@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/category.dart';
+import '../models/meal.dart';
 
 class MealApi {
   static const String baseUrl =
@@ -25,4 +26,28 @@ class MealApi {
       throw Exception('Failed to load categories');
     }
   }
+
+static Future<List<Meal>> fetchMealsByCategory(
+    String categoryName) async {
+  final url = Uri.parse(
+    '$baseUrl/filter.php?c=$categoryName',
+  );
+
+  final response = await http.get(url);
+
+  if (response.statusCode == 200) {
+    final data = jsonDecode(response.body);
+
+    final List<dynamic> mealsJson = data['meals'] ?? [];
+
+    return mealsJson
+        .map((item) => Meal.fromJson(item))
+        .toList();
+  } else {
+    throw Exception('Failed to load meals');
+  }
 }
+
+}
+
+
