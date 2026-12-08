@@ -47,6 +47,27 @@ static Future<List<Meal>> fetchMealsByCategory(
     throw Exception('Failed to load meals');
   }
 }
+static Future<Meal?> fetchMealDetails(String mealId) async {
+  final url = Uri.parse(
+    '$baseUrl/lookup.php?i=$mealId',
+  );
+  final response = await http.get(url);
+
+  if (response.statusCode == 200){
+    final data = jsonDecode(response.body);
+
+    final List<dynamic> mealsJson = data['meals'] ?? [];
+
+    if (mealsJson.isNotEmpty){
+      return Meal.fromJson(mealsJson[0]);
+
+    }
+    return null;
+    } else {
+      throw Exception('Failed to load meal details');
+    }
+
+} 
 
 }
 

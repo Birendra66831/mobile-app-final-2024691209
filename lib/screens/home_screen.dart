@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/category.dart';
 import '../services/meal_api.dart';
+import 'meal_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -122,12 +123,17 @@ void initState() {
                 itemBuilder: (context, index) {
                   final category = categories[index];
 
-                  return Card(
-                    elevation: 3,
-                    clipBehavior: Clip.antiAlias,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                    builder: (context) => MealListScreen(
+                      categoryName: category.name,
+                      ), ),
+                      );
+                    },
+                   
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
