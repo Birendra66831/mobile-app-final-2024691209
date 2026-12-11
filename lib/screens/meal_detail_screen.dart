@@ -2,6 +2,8 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
+import '../services/favorites_storage.dart';
+import 'meal_detail_screen.dart';
 
 class MealDetailScreen extends StatefulWidget{
   final String mealId;
@@ -13,17 +15,20 @@ class MealDetailScreen extends StatefulWidget{
 
   @override
   State<MealDetailScreen> createState() => _MealDetailScreenState();
+  
   }
   
   class _MealDetailScreenState extends State<MealDetailScreen>{
   Meal? meal;
   bool isLoading = true;
   String errorMessage = '';
+  bool isFavorite = false;
 
   @override
   void initState() {
     super.initState();
     loadMealDetails();
+    loadFavoriteStatus();
   }
 
   Future<void> loadMealDetails() async {
@@ -37,8 +42,8 @@ class MealDetailScreen extends StatefulWidget{
         meal = result;
         isLoading = false;
       });
-
       print('Meal stored: ${meal?.name}');
+
     } catch (error) {
       print('Meal loading error: $error');
 
@@ -48,11 +53,48 @@ class MealDetailScreen extends StatefulWidget{
       });
     }
   }
+
+  Future<void> loadFavoriteStatus() async {
+    final favorite = await FavoritesStorage.isFavorite(widget.mealId);
+
+    if (!mounted) return;
+
+    setState(() {
+      isFavorite = favorite;
+    });
+  }
+
+  Future<void> toggleFavorite() async {
+    if (meal == null) return;
+
+    if (isFavorite){
+      await FavoritesStorage.removeFavorite(meal!.id);
+    } else {
+      await FavoritesStorage.addFavorite(meal!.id);
+    }
+
+    final savedIds = await FavoritesStorage.getFavorites();
+    print('Saved favorite IDs: $savedIds');
+
+      setState(() {
+        isFavorite = !isFavorite;
+      });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Meal Details'),
+        actions: [
+          IconButton(
+            onPressed: toggleFavorite,
+            icon: Icon(
+              isFavorite ? Icons.favorite : Icons.favorite_border,
+              color: Colors.red,
+            ),
+          ),
+        ],
       ),
       body: isLoading
           ? const Center(child: CircularProgressIndicator(),)

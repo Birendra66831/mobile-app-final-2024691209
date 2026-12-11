@@ -39,7 +39,7 @@ class _MainScreenState extends State<MainScreen> {
   final List<Widget> screens = [
     const HomeScreen(),
     const SearchScreen(),
-    const FavouritesScreen(),
+    const FavoritesScreen(),
   ];
 
   @override
