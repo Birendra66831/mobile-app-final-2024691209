@@ -28,13 +28,20 @@ class MealDetailScreen extends StatefulWidget{
 
   Future<void> loadMealDetails() async {
     try{
+      print('Selected meal ID: ${widget.mealId}');
+
       final result = await MealApi.fetchMealDetails(widget.mealId);
+      print('Result is null: ${result == null}');
 
       setState(() {
         meal = result;
         isLoading = false;
       });
+
+      print('Meal stored: ${meal?.name}');
     } catch (error) {
+      print('Meal loading error: $error');
+
       setState(() {
         errorMessage = error.toString();
         isLoading = false;
@@ -49,14 +56,17 @@ class MealDetailScreen extends StatefulWidget{
       ),
       body: isLoading
           ? const Center(child: CircularProgressIndicator(),)
+
           : errorMessage.isNotEmpty
               ? Center(
                 child: Text(errorMessage),
               )
-              : meal != null
+
+              : meal == null
                   ? const Center(
                     child: Text('Meal not found'),
                   )
+                  
                   : SingleChildScrollView(
                     child: Padding(
                       padding: const EdgeInsets.all(16),
