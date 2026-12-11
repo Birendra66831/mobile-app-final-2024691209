@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
 import '../services/favorites_storage.dart';
-import 'meal_detail_screen.dart';
+
 
 class MealDetailScreen extends StatefulWidget{
   final String mealId;

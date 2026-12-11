@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/home_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/favorites_screen.dart';
+import 'screens/about_screen.dart';
 
 void main() {
   runApp(const RecipeExplorerApp());
@@ -40,6 +41,7 @@ class _MainScreenState extends State<MainScreen> {
     const HomeScreen(),
     const SearchScreen(),
     const FavoritesScreen(),
+    const AboutScreen(),
   ];
 
   @override
@@ -65,6 +67,10 @@ class _MainScreenState extends State<MainScreen> {
             BottomNavigationBarItem(
               icon: Icon(Icons.favorite),
               label: 'Favorites',
+            ),
+             BottomNavigationBarItem(
+              icon: Icon(Icons.person),
+              label: 'About',
             ),
 
           ],
