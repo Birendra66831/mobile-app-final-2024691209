@@ -19,8 +19,7 @@ class RecipeExplorerApp extends StatelessWidget {
       title: 'Recipe Explorer',
       theme: ThemeData(
         primarySwatch: Colors.blue,
-        scaffoldBackgroundColor:
-            const Color.fromARGB(255, 229, 131, 164),
+        scaffoldBackgroundColor: Colors.white60,
       ),
       home: const MainScreen(),
     );
@@ -48,13 +47,24 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: screens[selectedIndex],
+
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.white60,
+         selectedItemColor: const Color.fromARGB(77, 206, 22, 22),
+         unselectedItemColor: const Color.fromARGB(255, 93, 36, 126),
+
+          selectedLabelStyle: const TextStyle(
+          fontWeight: FontWeight.bold,
+            ),
+
         currentIndex: selectedIndex,
         onTap: (index){
           setState((){
             selectedIndex = index;
           });
           },
+
+          type: BottomNavigationBarType.fixed,
           items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.home),
