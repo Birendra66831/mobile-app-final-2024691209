@@ -46,7 +46,7 @@ void initState() {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 98, 100, 121),
-        foregroundColor: Colors.white,
+        foregroundColor: Colors.cyan,
         centerTitle: true,
         title: const Text(
           'Recipe Explorer',

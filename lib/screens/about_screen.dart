@@ -10,15 +10,16 @@ class AboutScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('About Me'),
         centerTitle: true,
-        backgroundColor: Colors.pink.shade300,
+        backgroundColor:  const Color.fromARGB(255, 98, 100, 121),
+        foregroundColor: Colors.cyan,
       ),
       body: Container(
         width: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Colors.pink.shade100,
-              Colors.purple.shade100,
+              const Color.fromARGB(255, 235, 160, 186),
+              const Color.fromARGB(255, 199, 152, 208),
             ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -42,7 +43,7 @@ class AboutScreen extends StatelessWidget {
                      CircleAvatar(
                       radius: 65,
                       backgroundImage: AssetImage('assets/images/profile.jpg'),
-                      backgroundColor: Colors.pink.shade200,
+                      backgroundColor: const Color.fromARGB(255, 176, 72, 106),
                     ),
                       
                     const SizedBox(height: 20),

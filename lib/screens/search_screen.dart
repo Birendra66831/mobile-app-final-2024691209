@@ -58,6 +58,8 @@ class _SearchScreenState extends State<SearchScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Search Recipes'),
+        backgroundColor: const Color.fromARGB(255, 98, 100, 121),
+        foregroundColor: Colors.cyan,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),

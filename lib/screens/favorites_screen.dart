@@ -33,7 +33,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
       for (String id in favoriteIds) {
         final meal = await MealApi.fetchMealDetails(id);
-        
+
         print('Loaded favorite meal: ${meal?.name}');
 
         if (meal != null) {
@@ -66,6 +66,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Favorites'),
+        backgroundColor: const Color.fromARGB(255, 98, 100, 121),
+        foregroundColor: Colors.cyan,
       ),
       body: isLoading
           ? const Center(
